@@ -197,6 +197,24 @@ export async function broadcastBatchExecution(params: {
   const sponsor = privateKeyToAccount(params.sponsorPrivateKey);
   const totalValue = params.calls.reduce((sum, c) => sum + c.value, 0n);
 
+  // Refuse to sign if a custom --rpc points at a different chain than requested.
+  const rpcChainId = await publicClient.getChainId();
+  if (rpcChainId !== config.chainId) {
+    throw new Error(
+      `RPC chainId ${rpcChainId} does not match ${params.chainKey} (${config.chainId}); refusing to broadcast`,
+    );
+  }
+
+  // Simulate from the sponsor's address first so a revert costs no gas.
+  await simulateBatchExecution({
+    publicClient,
+    account: params.account,
+    calls: params.calls,
+    deadline: params.deadline,
+    signature: params.signature,
+    sponsorAddress: sponsor.address,
+  });
+
   const walletClient = createWalletClient({
     account: sponsor,
     transport: http(rpcUrl),
