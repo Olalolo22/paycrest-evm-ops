@@ -1,0 +1,63 @@
+{
+  "name": "paycrest-evm-ops",
+  "version": "0.1.0",
+  "description": "Independent direct-to-EVM CLI & TypeScript SDK for Paycrest's live 6-chain Gateway contracts, escrow auditing, fee simulation, EIP-7702 BatchCallAndSponsor execution, and v2 corridor quotes.",
+  "type": "module",
+  "license": "MIT",
+  "author": "Olu <https://github.com/Olalolo22>",
+  "homepage": "https://github.com/Olalolo22/paycrest-evm-ops",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Olalolo22/paycrest-evm-ops.git"
+  },
+  "bugs": {
+    "url": "https://github.com/Olalolo22/paycrest-evm-ops/issues"
+  },
+  "keywords": [
+    "paycrest",
+    "evm",
+    "base",
+    "ethereum",
+    "arbitrum",
+    "polygon",
+    "bsc",
+    "celo",
+    "eip-7702",
+    "stablecoin",
+    "offramp",
+    "ngn",
+    "cli",
+    "sdk"
+  ],
+  "engines": {
+    "node": ">=22"
+  },
+  "bin": {
+    "paycrest-evm": "dist/cli.js"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.json && chmod +x dist/cli.js",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "npm run build && node --test test/*.test.ts",
+    "cli": "node dist/cli.js",
+    "prepublishOnly": "npm run typecheck && npm run test"
+  },
+  "dependencies": {
+    "viem": "^2.31.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "typescript": "^5.7.2"
+  }
+}
