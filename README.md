@@ -1,8 +1,8 @@
 # paycrest-evm-ops
 
-Independent direct-to-EVM CLI (`paycrest-evm`) and TypeScript SDK built cleanly against Paycrest's public EVM `Gateway` ABIs, EIP-7702 `BatchCallAndSponsor`, and public `api.paycrest.io/v2` discovery/quoting endpoints.
+Independent direct-to-EVM CLI (`paycrest-evm`) and TypeScript SDK built against Paycrest's public EVM `Gateway` ABIs, EIP-7702 `BatchCallAndSponsor`, and public `api.paycrest.io/v2` discovery/quoting endpoints.
 
-> **Community tool notice:** Built and maintained independently by [Olu (`Olalolo22`)](https://github.com/Olalolo22), not affiliated with or endorsed by Paycrest. Written clean-room under MIT using `viem` directly against public on-chain ABIs and Paycrest's public v2 REST endpoints — no KYB, no API key, and no private backend access required for read-only inspection, auditing, or fee simulation.
+> **Community tool notice:** Built and maintained independently by [Olu (`Olalolo22`)](https://github.com/Olalolo22), not affiliated with or endorsed by Paycrest. Written independently under MIT using `viem` directly against public on-chain ABIs and Paycrest's public v2 REST endpoints — no KYB, no API key, and no private backend access required for read-only inspection, auditing, or fee simulation.
 
 ---
 
@@ -79,6 +79,8 @@ node dist/cli.js delegation 0xYOUR_EOA --chain base
 ```
 
 ### EIP-7702 `BatchCallAndSponsor` Signing & Execution
+
+> **Warning: `batch execute --yes` sends a real, irreversible mainnet transaction** and spends the sponsor key's gas. Before broadcasting, the CLI checks that the RPC is on the expected chain and simulates the call from the sponsor's address, and it refuses to send if either check fails. Always run `batch simulate` first, test with a small batch, and never put a key holding meaningful funds in `EVM_PRIVATE_KEY`.
 
 ```bash
 # Sign an ERC-20 batch from CSV (outputs JSON bundle with signature; does not broadcast)
